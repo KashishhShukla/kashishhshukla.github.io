@@ -218,19 +218,16 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.animation = `fadeInUp 0.4s ease forwards ${idx * 0.1}s`;
 
       card.innerHTML = `
-        <div class="project-img-wrapper">
-          <img src="${project.image}" alt="${project.title}" class="project-img" loading="lazy" />
-          <div class="project-card-overlay">
-            <button class="btn btn-primary btn-sm quick-view-btn" data-id="${project.id}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              Quick View
-            </button>
-          </div>
-        </div>
         <div class="project-body">
-          <div class="project-category">${project.categoryLabel}</div>
+          <div class="project-card-header">
+            <span class="project-category">${project.categoryLabel}</span>
+            <span class="project-index">${String(idx + 1).padStart(2, '0')}</span>
+          </div>
           <h3 class="project-title">${project.title}</h3>
           <p class="project-desc">${project.summary}</p>
+          <div class="project-stats-row">
+            ${Object.values(project.stats).map(stat => `<span class="project-stat-pill">${stat}</span>`).join('')}
+          </div>
           <div class="project-tags">
             ${project.tech.map(t => `<span class="project-tag">${t}</span>`).join('')}
           </div>
@@ -273,7 +270,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   const modalOverlay = document.getElementById('project-modal');
   const modalCloseBtn = document.getElementById('modal-close');
-  const modalImage = document.getElementById('modal-img');
   const modalCategory = document.getElementById('modal-category');
   const modalTitle = document.getElementById('modal-title');
   const modalDesc = document.getElementById('modal-description');
@@ -287,8 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const project = PROJECTS_DATA.find(p => p.id === projectId);
     if (!project || !modalOverlay) return;
 
-    modalImage.src = project.image;
-    modalImage.alt = project.title;
     modalCategory.textContent = project.categoryLabel;
     modalTitle.textContent = project.title;
     modalDesc.textContent = project.description;
@@ -347,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3D Card Tilt Micro-Interaction
   // --------------------------------------------------------------------------
   function attachTiltEffects() {
-    const tiltElements = document.querySelectorAll('.project-card, .avatar-card');
+    const tiltElements = document.querySelectorAll('.project-card');
     tiltElements.forEach(el => {
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();

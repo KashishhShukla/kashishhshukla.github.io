@@ -41,7 +41,7 @@ A full-stack, real-time multiplayer platform featuring competitive matchmaking, 
 
 - **Ambient Constellation Canvas:** High-performance particle physics network reacting smoothly to mouse proximity.
 - **Dynamic Role Rotator:** Animated typing headline rotating between core technical specializations.
-- **Interactive 3D Avatar Tilt:** Cursor-tracking perspective tilt with realistic depth and lighting.
+- **Interactive 3D Card Tilt:** Cursor-tracking perspective tilt with realistic depth and lighting.
 - **Live Theme Accent Switcher:** 4 switchable color presets (*Electric Indigo*, *Cyber Cyan*, *Emerald Matrix*, *Cyber Violet*) updating CSS custom properties live and saved to `localStorage`.
 - **Web Audio Micro-Sounds:** Native Web Audio API synthesizing subtle UI chimes on user interaction (with a mute toggle).
 - **Interactive Dev Lab (Glassmorphism Sandbox):** Real-time playground allowing visitors to tweak blur, opacity, and borders with a 1-click **Copy CSS** tool.
@@ -75,14 +75,10 @@ kashishhshukla.github.io/
     ├── css/
     │   ├── style.css       # Core design tokens, typography, hero, navbar, responsive rules
     │   └── components.css  # Cards, modals, timeline, skills, dev lab, form, toast
-    ├── js/
-    │   ├── main.js         # Core application logic, tilt, modal, audio, theme switcher
-    │   ├── particles.js    # Canvas particle physics network
-    │   └── projects-data.js# Data repository for TrueFit-AI & Multiplayer Connect 4
-    └── images/
-        ├── avatar.jpg      # Profile portrait photo
-        ├── project1.jpg    # TrueFit-AI project preview
-        └── project2.jpg    # Multiplayer Connect 4 preview
+    └── js/
+        ├── main.js         # Core application logic, tilt, modal, audio, theme switcher
+        ├── particles.js    # Canvas particle physics network
+        └── projects-data.js# Data repository for TrueFit-AI & Multiplayer Connect 4
 ```
 
 ---
