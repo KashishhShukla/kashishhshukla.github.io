@@ -75,13 +75,10 @@ kashishhshukla.github.io/
     ├── css/
     │   ├── style.css       # Core design tokens, typography, hero, navbar, responsive rules
     │   └── components.css  # Cards, modals, timeline, skills, dev lab, form, toast
-    ├── js/
-    │   ├── main.js         # Core application logic, tilt, modal, audio, theme switcher
-    │   ├── particles.js    # Canvas particle physics network
-    │   └── projects-data.js# Data repository for TrueFit-AI & Multiplayer Connect 4
-    └── images/
-        ├── project1.jpg    # TrueFit-AI project preview
-        └── project2.jpg    # Multiplayer Connect 4 preview
+    └── js/
+        ├── main.js         # Core application logic, tilt, modal, audio, theme switcher
+        ├── particles.js    # Canvas particle physics network
+        └── projects-data.js# Data repository for TrueFit-AI & Multiplayer Connect 4
 ```
 
 ---
